@@ -11,6 +11,7 @@ from typing_extensions import Protocol
 activations = {
     "relu": nn.ReLU,
     "elu": nn.ELU,
+    "tanh": nn.Tanh,
 }
 
 

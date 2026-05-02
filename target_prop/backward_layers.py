@@ -124,6 +124,20 @@ def _invert_elu(activation_layer: nn.ELU) -> nn.Module:
     return nn.ELU(alpha=activation_layer.alpha, inplace=False)
 
 
+@invert.register(nn.Tanh)
+def _invert_tanh(activation_layer: nn.Tanh) -> nn.Module:
+    return nn.Tanh()
+
+
+@invert.register(nn.LazyLinear)
+def _invert_lazy_linear(layer: nn.LazyLinear) -> nn.Linear:
+    return nn.Linear(
+        in_features=layer.out_features,
+        out_features=layer.in_features,
+        bias=layer.bias is not None,
+    )
+
+
 def check_shapes_hook(
     module: Invertible,
     inputs: Tensor | tuple[Tensor, ...],

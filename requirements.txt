@@ -28,7 +28,9 @@ google-auth==2.3.3
 google-auth-oauthlib==0.4.6
 grpcio==1.43.0
 gunicorn==20.1.0
+gdown
 hydra-core==1.2.0
+hydra-zen
 hydra-orion-sweeper @ git+https://github.com/Delaunay/hydra.git@3692ae4d0458494ab0a40103f058b6c61e8ff6a8#subdirectory=plugins/hydra_orion_sweeper
 idna==3.3
 importlib-metadata==4.10.0
@@ -51,7 +53,7 @@ Pillow==9.0.0
 plotly==5.5.0
 pluggy==1.0.0
 promise==2.3
-protobuf==3.19.1
+protobuf==3.20.3
 psutil==5.9.0
 py==1.11.0
 pyasn1==0.4.8
@@ -80,7 +82,9 @@ smmap==5.0.0
 subprocess32==3.5.4
 tabulate==0.8.9
 tenacity==8.0.1
+setuptools<70
 tensorboard==2.7.0
+tensorboardX
 tensorboard-data-server==0.6.1
 tensorboard-plugin-wit==1.8.1
 termcolor==1.1.0

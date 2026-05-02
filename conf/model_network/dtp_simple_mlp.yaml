@@ -1,0 +1,18 @@
+# @package _global_
+# DTP hyper-parameters for SimpleMLP (5 layers, 4 trainable feedback layers: fc_1..fc_4).
+# feedback layers ordered forward: fc_1, fc_2, fc_3, fc_4
+model:
+  feedback_training_iterations: [20, 30, 35, 20]
+  batch_size: 128
+  noise: [0.4, 0.3, 0.2, 0.1]
+  beta: 0.7
+  b_optim:
+    type: sgd
+    lr: [1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3]
+    momentum: 0.9
+    weight_decay: null
+  f_optim:
+    type: sgd
+    lr: [0.05]
+    weight_decay: 1.0e-4
+    momentum: 0.9

@@ -32,7 +32,7 @@ from target_prop.models import (
 )
 from target_prop.models.meulemans import Meulemans, MeulemansConvNet
 from target_prop.models.model import Model
-from target_prop.networks import LeNet, Network, ResNet18, ResNet34, SimpleVGG
+from target_prop.networks import LeNet, Network, ResNet18, ResNet34, SimpleMLP, SimpleVGG
 from target_prop.networks.network import Network
 from target_prop.utils.hydra_utils import get_outer_class
 
@@ -110,6 +110,7 @@ cs.store(group="model", name="meulemans", node=Meulemans.HParams())
 #     ),
 # )
 
+cs.store(group="network", name="simple_mlp", node=SimpleMLP.HParams())
 cs.store(group="network", name="simple_vgg", node=SimpleVGG.HParams())
 cs.store(group="network", name="lenet", node=LeNet.HParams())
 cs.store(group="network", name="resnet18", node=ResNet18.HParams())
@@ -293,10 +294,15 @@ def instantiate_experiment_components(options: Options) -> Experiment:
     model_hparams: Model.HParams = options.model
     model_type: Type[Model] = get_outer_class(type(model_hparams))
     assert isinstance(model_hparams, model_type.HParams), "HParams type should match model type"
+    import torch
+
+    gpus = options.trainer.get("gpus", 0)
+    use_cuda = bool(gpus) and torch.cuda.is_available()
+    device = "cuda" if use_cuda else "cpu"
     model = model_type(
         datamodule=datamodule,
         hparams=model_hparams,
-        config=MiscConfig(seed=options.seed, debug=options.debug),
+        config=MiscConfig(seed=options.seed, debug=options.debug, device=device),
         network=network,
     )
     assert isinstance(model, LightningModule)

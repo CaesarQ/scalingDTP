@@ -193,7 +193,10 @@ import rich
 import rich.syntax
 import rich.tree
 from omegaconf import DictConfig, OmegaConf
-from pytorch_lightning.utilities.rank_zero import rank_zero_only
+try:
+    from pytorch_lightning.utilities.rank_zero import rank_zero_only
+except ImportError:
+    from pytorch_lightning.utilities.distributed import rank_zero_only
 
 
 @rank_zero_only
